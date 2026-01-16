@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de Áreas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        select, input, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px;
+        }
+
+        .campo {
+            display: none;
+            width: 95%;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<main class="container">
+    <h2>Área de Figuras Geométricas</h2>
+
+    <label>Seleccione la figura:</label>
+    <select id="figura" onchange="mostrarCampos()">
+        <option value="">-- Seleccione --</option>
+        <option value="circulo">Círculo</option>
+        <option value="rectangulo">Rectángulo</option>
+        <option value="cuadrado">Cuadrado</option>
+        <option value="trapecio">Trapecio</option>
+    </select>
+
+    <!-- Campos -->
+    <input type="number" id="radio" class="campo" placeholder="Radio">
+
+    <input type="number" id="base" class="campo" placeholder="Base">
+    <input type="number" id="altura" class="campo" placeholder="Altura">
+
+    <input type="number" id="lado" class="campo" placeholder="Lado">
+
+    <input type="number" id="baseMayor" class="campo" placeholder="Base mayor">
+    <input type="number" id="baseMenor" class="campo" placeholder="Base menor">
+
+    <button onclick="calcularArea()">Calcular Área</button>
+
+    <div id="resultado"></div>
+</main>
+
+<script>
+    function ocultarCampos() {
+        document.querySelectorAll('.campo').forEach(campo => {
+            campo.style.display = "none";
+            campo.value = "";
+        });
+    }
+
+    function mostrarCampos() {
+        ocultarCampos();
+        let figura = document.getElementById("figura").value;
+
+        if (figura === "circulo") {
+            document.getElementById("radio").style.display = "block";
+        } 
+        else if (figura === "rectangulo") {
+            document.getElementById("base").style.display = "block";
+            document.getElementById("altura").style.display = "block";
+        } 
+        else if (figura === "cuadrado") {
+            document.getElementById("lado").style.display = "block";
+        } 
+        else if (figura === "trapecio") {
+            document.getElementById("baseMayor").style.display = "block";
+            document.getElementById("baseMenor").style.display = "block";
+            document.getElementById("altura").style.display = "block";
+        }
+    }
+
+    function calcularArea() {
+        let figura = document.getElementById("figura").value;
+        let area = 0;
+
+        if (figura === "circulo") {
+            let r = parseFloat(document.getElementById("radio").value);
+            area = Math.PI * r * r;
+        } 
+        else if (figura === "rectangulo") {
+            let b = parseFloat(document.getElementById("base").value);
+            let h = parseFloat(document.getElementById("altura").value);
+            area = b * h;
+        } 
+        else if (figura === "cuadrado") {
+            let l = parseFloat(document.getElementById("lado").value);
+            area = l * l;
+        } 
+        else if (figura === "trapecio") {
+            let B = parseFloat(document.getElementById("baseMayor").value);
+            let b = parseFloat(document.getElementById("baseMenor").value);
+            let h = parseFloat(document.getElementById("altura").value);
+            area = ((B + b) * h) / 2;
+        }
+
+        document.getElementById("resultado").innerHTML =
+            "Área: " + area.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
